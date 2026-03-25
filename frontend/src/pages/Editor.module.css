@@ -1,0 +1,143 @@
+.inlineEditorPage {
+    position: relative;
+    min-height: 100vh;
+    background: var(--color-bg);
+}
+
+.topToolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: rgba(15, 16, 20, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--spacing-xl);
+    z-index: 100;
+}
+
+.statusGroup {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.actionGroup {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* Editable Text Component */
+.editableText {
+    cursor: text;
+    display: inline-block;
+    min-width: 50px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px dashed transparent;
+    transition: all 0.2s ease;
+}
+
+.editableText:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.editableText:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed var(--color-primary);
+}
+
+.editableText:empty::before {
+    content: attr(placeholder);
+    color: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    display: block;
+}
+
+/* Editable Photo Component */
+.editablePhoto {
+    cursor: pointer;
+    position: relative;
+}
+
+.photoHoverOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+    font-family: var(--font-base);
+    font-weight: 500;
+}
+
+.editablePhoto:hover .photoHoverOverlay {
+    opacity: 1;
+}
+
+/* Toggle Switch Styles */
+.publishToggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: var(--color-primary);
+}
+
+input:checked+.slider:before {
+    transform: translateX(20px);
+}
